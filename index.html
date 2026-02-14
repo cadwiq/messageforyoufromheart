@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special For You 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+text-align:center;
+overflow-x:hidden;
+color:#b30059;
+background-image:url('bg2.jpg');
+background-size:cover;
+background-attachment:fixed;
+background-position:center;
+}
+
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(255,255,255,0.85);
+z-index:-1;
+}
+
+section{
+padding:60px 20px;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+.hidden{display:none;}
+
+.btn{
+padding:14px 28px;
+border:none;
+border-radius:30px;
+background:linear-gradient(45deg,#ff4d88,#ff66a3);
+color:white;
+cursor:pointer;
+margin:10px;
+font-size:16px;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:scale(1.1);
+box-shadow:0 0 20px #ff66a3;
+}
+
+input{
+padding:12px;
+border-radius:20px;
+border:1px solid #ff4d88;
+margin:10px;
+font-size:16px;
+}
+
+.story{
+max-width:650px;
+font-size:18px;
+line-height:1.7;
+background-image:url('bg1.jpg');
+background-size:cover;
+padding:30px;
+border-radius:20px;
+box-shadow:0 0 20px rgba(255,0,120,0.3);
+}
+
+.letter{
+background:#fff;
+padding:30px;
+border-radius:20px;
+max-width:650px;
+box-shadow:0 0 25px rgba(255,0,120,0.4);
+text-align:left;
+font-size:20px;
+white-space:pre-line;
+}
+
+.finalMessage{
+font-family:'Great Vibes',cursive;
+font-size:38px;
+margin-bottom:20px;
+}
+
+.rose{
+font-size:90px;
+animation:float 2s ease-in-out infinite alternate;
+}
+
+.qr{
+width:230px;
+height:230px;
+background:white;
+border-radius:15px;
+display:flex;
+align-items:center;
+justify-content:center;
+margin:20px auto;
+}
+
+.qr img{
+width:200px;
+height:200px;
+}
+
+.heart{
+position:fixed;
+top:-10px;
+color:#ff4d88;
+animation:fall linear forwards;
+}
+
+@keyframes float{
+from{transform:translateY(0);}
+to{transform:translateY(-20px);}
+}
+
+@keyframes fall{
+to{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAME GENERATOR -->
+<section id="namePage">
+<h1>Create Special Link 💌</h1>
+<input type="text" id="nameInput" placeholder="Enter her/his name">
+<button class="btn" onclick="generateLink()">Generate Link 🔗</button>
+<p id="generatedLink"></p>
+</section>
+
+<!-- PAGE 1 -->
+<section id="page1" class="hidden">
+<h1 id="mainHeading"></h1>
+<div class="story">
+We studied in the same school.<br>
+You were my senior.<br><br>
+Back then… I never had the courage to tell you something.
+</div>
+<button class="btn" onclick="next1()">Continue</button>
+</section>
+
+<!-- PAGE 2 -->
+<section id="page2" class="hidden">
+<h2>School Memories 🏫</h2>
+<div class="story">
+Seeing you during assembly.<br>
+Passing by in corridors.<br>
+School events.<br><br>
+I admired you quietly.
+</div>
+<button class="btn" onclick="next2()">Tell Me More</button>
+</section>
+
+<!-- PAGE 3 -->
+<section id="page3" class="hidden">
+<h2>My Confession 💖</h2>
+<div class="letter" id="letterText"></div>
+<button class="btn" onclick="showRose()">One More Thing 🌹</button>
+</section>
+
+<!-- PAGE 4 -->
+<section id="page4" class="hidden">
+<div class="rose">🌹</div>
+<div class="story" id="roseText"></div>
+<button class="btn" onclick="showSong()">A Song For You 🎵</button>
+</section>
+
+<!-- SONG PAGE -->
+<section id="pageSong" class="hidden">
+<h2>This Song Is For You 🎶</h2>
+
+<div class="qr">
+<img id="qrImage">
+</div>
+
+<a id="songLink" target="_blank">
+<button class="btn">Play Song 💖</button>
+</a>
+
+<button class="btn" onclick="finalQuestion()">Last Question 💕</button>
+</section>
+
+<!-- QUESTION -->
+<section id="page5" class="hidden">
+<h2>Would you give me a chance? 🌸</h2>
+<button class="btn" onclick="sheSaidYes()">Yes ❤️</button>
+<button class="btn" id="noBtn">No 😅</button>
+</section>
+
+<!-- FINAL -->
+<section id="page6" class="hidden">
+<div class="finalMessage">You just made me really happy 🥺💖</div>
+<div class="story">
+If you really mean it…<br><br>
+Type <b>"yes"</b> where you got this link from<br>
+to continue further 💌
+</div>
+</section>
+
+<script>
+
+const songURL = "https://youtu.be/o_1aF54DO60?si=zJClnoMaX8RWk9sZ";
+
+// Get name from URL
+const params = new URLSearchParams(window.location.search);
+const personName = params.get("name");
+
+if(personName){
+startStory(personName);
+}
+
+// Generate link
+function generateLink(){
+const name = document.getElementById("nameInput").value.trim();
+if(name===""){
+alert("Please enter a name");
+return;
+}
+const link = window.location.origin + window.location.pathname + "?name=" + encodeURIComponent(name);
+document.getElementById("generatedLink").innerHTML =
+`Send this link:<br><br><b>${link}</b>`;
+}
+
+// Start Story
+function startStory(name){
+document.getElementById("namePage").classList.add("hidden");
+document.getElementById("page1").classList.remove("hidden");
+
+document.title = "For " + name + " 💖";
+document.getElementById("mainHeading").innerHTML = "Hi " + name + " 🌸";
+
+document.getElementById("roseText").innerHTML =
+name + ",<br><br>I like you so much.<br>Not just as a memory from school.<br>But genuinely.<br><br>You still make me smile.";
+
+typeWriter(name);
+}
+
+// Navigation
+function next1(){page1.classList.add("hidden");page2.classList.remove("hidden");}
+function next2(){page2.classList.add("hidden");page3.classList.remove("hidden");}
+function showRose(){page3.classList.add("hidden");page4.classList.remove("hidden");}
+function showSong(){
+page4.classList.add("hidden");
+pageSong.classList.remove("hidden");
+
+document.getElementById("songLink").href = songURL;
+document.getElementById("qrImage").src =
+"https://quickchart.io/qr?text=" + encodeURIComponent(songURL) + "&size=200";
+}
+function finalQuestion(){pageSong.classList.add("hidden");page5.classList.remove("hidden");}
+function sheSaidYes(){page5.classList.add("hidden");page6.classList.remove("hidden");heartBurst();}
+
+// Typewriter
+function typeWriter(name){
+let text = name + ",\n\nDuring school days I admired you quietly.\nI never said it.\n\nBut today I want to be honest.\n\nI like you so much.\nAnd I didn’t want to hide it anymore.";
+let i=0;
+function typing(){
+if(i<text.length){
+document.getElementById("letterText").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,40);
+}
+}
+typing();
+}
+
+// Falling hearts
+setInterval(()=>{
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(10+Math.random()*20)+"px";
+heart.style.animationDuration=(3+Math.random()*5)+"s";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),8000);
+},400);
+
+// Heart burst
+function heartBurst(){
+for(let i=0;i<25;i++){
+let heart=document.createElement("div");
+heart.innerHTML="💖";
+heart.style.position="fixed";
+heart.style.left="50%";
+heart.style.top="50%";
+heart.style.fontSize="20px";
+heart.style.transform=`translate(${Math.random()*300-150}px,${Math.random()*300-150}px)`;
+heart.style.transition="1s";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),1000);
+}
+}
+
+// Moving NO button
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseenter",()=>{
+noBtn.style.position="relative";
+noBtn.style.left=(Math.random()*200-100)+"px";
+noBtn.style.top=(Math.random()*100-50)+"px";
+});
+
+</script>
+
+</body>
+</html>
