@@ -19,7 +19,6 @@ background-size:cover;
 background-attachment:fixed;
 background-position:center;
 }
-
 body::before{
 content:"";
 position:fixed;
@@ -30,7 +29,6 @@ height:100%;
 background:rgba(255,255,255,0.85);
 z-index:-1;
 }
-
 section{
 padding:60px 20px;
 min-height:100vh;
@@ -39,9 +37,7 @@ flex-direction:column;
 justify-content:center;
 align-items:center;
 }
-
 .hidden{display:none;}
-
 .btn{
 padding:14px 28px;
 border:none;
@@ -53,20 +49,18 @@ margin:10px;
 font-size:16px;
 transition:0.3s;
 }
-
 .btn:hover{
 transform:scale(1.1);
 box-shadow:0 0 20px #ff66a3;
 }
-
 input{
 padding:12px;
 border-radius:20px;
 border:1px solid #ff4d88;
-margin:10px;
-font-size:16px;
+margin:8px;
+font-size:15px;
+width:250px;
 }
-
 .story{
 max-width:650px;
 font-size:18px;
@@ -77,7 +71,6 @@ padding:30px;
 border-radius:20px;
 box-shadow:0 0 20px rgba(255,0,120,0.3);
 }
-
 .letter{
 background:#fff;
 padding:30px;
@@ -88,18 +81,15 @@ text-align:left;
 font-size:20px;
 white-space:pre-line;
 }
-
 .finalMessage{
 font-family:'Great Vibes',cursive;
 font-size:38px;
 margin-bottom:20px;
 }
-
 .rose{
 font-size:90px;
 animation:float 2s ease-in-out infinite alternate;
 }
-
 .qr{
 width:230px;
 height:230px;
@@ -110,24 +100,20 @@ align-items:center;
 justify-content:center;
 margin:20px auto;
 }
-
 .qr img{
 width:200px;
 height:200px;
 }
-
 .heart{
 position:fixed;
 top:-10px;
 color:#ff4d88;
 animation:fall linear forwards;
 }
-
 @keyframes float{
 from{transform:translateY(0);}
 to{transform:translateY(-20px);}
 }
-
 @keyframes fall{
 to{transform:translateY(110vh);}
 }
@@ -136,11 +122,15 @@ to{transform:translateY(110vh);}
 
 <body>
 
-<!-- NAME GENERATOR -->
+<!-- LINK GENERATOR -->
 <section id="namePage">
 <h1>Create Special Link 💌</h1>
-<input type="text" id="nameInput" placeholder="Enter her/his name">
+
+<input type="text" id="nameInput" placeholder="Enter her name"><br>
+<input type="text" id="songInput" placeholder="Paste song link here"><br>
+
 <button class="btn" onclick="generateLink()">Generate Link 🔗</button>
+
 <p id="generatedLink"></p>
 </section>
 
@@ -148,28 +138,29 @@ to{transform:translateY(110vh);}
 <section id="page1" class="hidden">
 <h1 id="mainHeading"></h1>
 <div class="story">
-We studied in the same school.<br>
-You were my senior.<br><br>
-Back then… I never had the courage to tell you something.
+We are still in the same school.<br>
+You are my senior.<br><br>
+Every day I see you in corridors,<br>
+and honestly… I’ve been wanting to tell you something.
 </div>
 <button class="btn" onclick="next1()">Continue</button>
 </section>
 
 <!-- PAGE 2 -->
 <section id="page2" class="hidden">
-<h2>School Memories 🏫</h2>
+<h2>School Moments 🏫</h2>
 <div class="story">
-Seeing you during assembly.<br>
-Passing by in corridors.<br>
-School events.<br><br>
-I admired you quietly.
+Morning assemblies.<br>
+Passing each other in hallways.<br>
+School events and competitions.<br><br>
+I always notice you.
 </div>
 <button class="btn" onclick="next2()">Tell Me More</button>
 </section>
 
 <!-- PAGE 3 -->
 <section id="page3" class="hidden">
-<h2>My Confession 💖</h2>
+<h2>My Honest Confession 💖</h2>
 <div class="letter" id="letterText"></div>
 <button class="btn" onclick="showRose()">One More Thing 🌹</button>
 </section>
@@ -183,7 +174,7 @@ I admired you quietly.
 
 <!-- SONG PAGE -->
 <section id="pageSong" class="hidden">
-<h2>This Song Is For You 🎶</h2>
+<h2>This Song Is Dedicated To You 🎶</h2>
 
 <div class="qr">
 <img id="qrImage">
@@ -215,29 +206,32 @@ to continue further 💌
 
 <script>
 
-const songURL = "https://youtu.be/o_1aF54DO60?si=zJClnoMaX8RWk9sZ";
-
-// Get name from URL
 const params = new URLSearchParams(window.location.search);
 const personName = params.get("name");
+const songURL = params.get("song");
 
 if(personName){
 startStory(personName);
 }
 
-// Generate link
 function generateLink(){
 const name = document.getElementById("nameInput").value.trim();
+const song = document.getElementById("songInput").value.trim();
+
 if(name===""){
-alert("Please enter a name");
+alert("Please enter her name");
 return;
 }
-const link = window.location.origin + window.location.pathname + "?name=" + encodeURIComponent(name);
+
+const link = window.location.origin + window.location.pathname +
+"?name=" + encodeURIComponent(name) +
+"&song=" + encodeURIComponent(song);
+
 document.getElementById("generatedLink").innerHTML =
-`Send this link:<br><br><b>${link}</b>`;
+`Send this link:<br><br>
+<a href="${link}" target="_blank"><b>${link}</b></a>`;
 }
 
-// Start Story
 function startStory(name){
 document.getElementById("namePage").classList.add("hidden");
 document.getElementById("page1").classList.remove("hidden");
@@ -246,12 +240,11 @@ document.title = "For " + name + " 💖";
 document.getElementById("mainHeading").innerHTML = "Hi " + name + " 🌸";
 
 document.getElementById("roseText").innerHTML =
-name + ",<br><br>I like you so much.<br>Not just as a memory from school.<br>But genuinely.<br><br>You still make me smile.";
+name + ",<br><br>Seeing you every day in school makes my day better.<br>I really like you.<br><br>I just wanted to be honest.";
 
 typeWriter(name);
 }
 
-// Navigation
 function next1(){page1.classList.add("hidden");page2.classList.remove("hidden");}
 function next2(){page2.classList.add("hidden");page3.classList.remove("hidden");}
 function showRose(){page3.classList.add("hidden");page4.classList.remove("hidden");}
@@ -259,16 +252,17 @@ function showSong(){
 page4.classList.add("hidden");
 pageSong.classList.remove("hidden");
 
+if(songURL){
 document.getElementById("songLink").href = songURL;
 document.getElementById("qrImage").src =
 "https://quickchart.io/qr?text=" + encodeURIComponent(songURL) + "&size=200";
 }
+}
 function finalQuestion(){pageSong.classList.add("hidden");page5.classList.remove("hidden");}
 function sheSaidYes(){page5.classList.add("hidden");page6.classList.remove("hidden");heartBurst();}
 
-// Typewriter
 function typeWriter(name){
-let text = name + ",\n\nDuring school days I admired you quietly.\nI never said it.\n\nBut today I want to be honest.\n\nI like you so much.\nAnd I didn’t want to hide it anymore.";
+let text = name + ",\n\nWe are still in the same school.\nYou are my senior.\n\nAnd I genuinely admire you.\n\nI like you.\nI just didn’t want to keep it to myself anymore.";
 let i=0;
 function typing(){
 if(i<text.length){
@@ -280,7 +274,6 @@ setTimeout(typing,40);
 typing();
 }
 
-// Falling hearts
 setInterval(()=>{
 const heart=document.createElement("div");
 heart.classList.add("heart");
@@ -292,7 +285,6 @@ document.body.appendChild(heart);
 setTimeout(()=>heart.remove(),8000);
 },400);
 
-// Heart burst
 function heartBurst(){
 for(let i=0;i<25;i++){
 let heart=document.createElement("div");
@@ -308,14 +300,12 @@ setTimeout(()=>heart.remove(),1000);
 }
 }
 
-// Moving NO button
 const noBtn=document.getElementById("noBtn");
 noBtn.addEventListener("mouseenter",()=>{
 noBtn.style.position="relative";
 noBtn.style.left=(Math.random()*200-100)+"px";
 noBtn.style.top=(Math.random()*100-50)+"px";
 });
-
 </script>
 
 </body>
